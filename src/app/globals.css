@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+html, body { height: 100%; }
+body {
+  background: theme('colors.paper');
+  color: theme('colors.ink');
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Видимый фокус — обязателен для клавиатурной навигации */
+:focus-visible {
+  outline: 2px solid theme('colors.peri.DEFAULT');
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-xl shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
+           text-sm font-medium transition-colors disabled:opacity-40
+           disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-peri text-white hover:bg-peri-deep; }
+  .btn-ghost   { @apply btn border border-line bg-white text-ink hover:bg-peri-soft; }
+  .btn-quiet   { @apply btn text-muted hover:text-ink hover:bg-peri-soft; }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm
+           outline-none focus:border-peri;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .label-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+}
+
+/* Прочерки для Complete the Words */
+.blank-input {
+  border: 0;
+  border-bottom: 2px solid #B9BAD4;
+  background: transparent;
+  font-family: theme('fontFamily.mono');
+  text-align: center;
+  outline: none;
+  padding: 0 2px;
+  transition: border-color .15s, background-color .15s;
+}
+.blank-input:focus { border-bottom-color: #5D61D6; background: #EEEEFC; }
+.blank-input[data-state='ok']  { border-bottom-color: #2E7D57; color: #2E7D57; }
+.blank-input[data-state='bad'] { border-bottom-color: #C04545; color: #C04545; }
